@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王瑜婷 · 个人求职主页</title>
+  <style>
+    :root {
+      --primary: #2C5F8A;
+      --primary-light: #3A7BBF;
+      --accent: #E8A04A;
+      --bg: #F7F8FA;
+      --card: #FFFFFF;
+      --text: #1A1A2E;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --tag-bg: #EBF4FF;
+      --tag-color: #2C5F8A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ─── TOP HERO ─── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      padding: 60px 0 50px;
+    }
+    .hero-logos {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-logos img {
+      position: absolute;
+      opacity: .22;
+      width: auto;
+    }
+    .hero-logos img.logo-scu  { height: 65px;  top: 30px;  right: 410px; }
+    .hero-logos img.logo-zju  { height: 115px; top: 95px;  right: 400px; }
+    .hero-logos img.logo-itu  { height: 85px;  top: 190px; right: 410px; }
+    /* 蓝色调覆盖层 */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(135deg, rgba(30,58,95,0.50) 0%, rgba(44,95,138,0.42) 55%, rgba(58,123,191,0.35) 100%);
+    }
+    /* 上方内容层 */
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-avatar {
+      flex-shrink: 0;
+      width: 100px;
+      height: auto;
+      border-radius: 8px;
+      border: 4px solid rgba(255,255,255,0.6);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+      display: block;
+    }
+    .hero-info h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+    }
+    .hero-info .subtitle {
+      margin-top: 4px;
+      font-size: 1rem;
+      opacity: .85;
+    }
+    .hero-contacts {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      font-size: .9rem;
+      opacity: .9;
+    }
+    .hero-contacts a { color: #fff; text-decoration: none; }
+    .hero-contacts a:hover { text-decoration: underline; }
+    .hero-contacts span { display: flex; align-items: center; gap: 6px; }
+    .hero-contacts .icon { font-size: 1rem; }
+    .hero-taglines {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+    .hero-taglines li {
+      font-size: .92rem;
+      opacity: .92;
+      line-height: 1.75;
+      padding-left: 14px;
+      position: relative;
+    }
+    .hero-taglines li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      opacity: .7;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 6px rgba(0,0,0,.06);
+    }
+    nav ul {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      list-style: none;
+      gap: 4px;
+    }
+    nav ul li a {
+      display: block;
+      padding: 14px 14px;
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    nav ul li a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* ─── LAYOUT ─── */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 60px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 28px;
+    }
+    @media(max-width: 720px) {
+      .container { grid-template-columns: 1fr; }
+      .hero-inner { flex-direction: column; text-align: center; }
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.06);
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+      margin-bottom: 18px;
+    }
+
+    /* ─── EXPERIENCE ITEM ─── */
+    .exp-item { margin-bottom: 26px; }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .exp-header .role {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .exp-header .period {
+      font-size: .83rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .exp-org {
+      font-size: .9rem;
+      color: var(--primary-light);
+      margin-bottom: 8px;
+    }
+    .exp-body ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+    .exp-body ul li {
+      font-size: .9rem;
+      color: #374151;
+      margin-bottom: 5px;
+      line-height: 1.65;
+    }
+    .exp-badge {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-size: .75rem;
+      font-weight: 600;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ─── EDUCATION ─── */
+    .edu-item { margin-bottom: 16px; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-school { font-weight: 700; font-size: .95rem; }
+    .edu-degree { font-size: .88rem; color: var(--primary-light); margin-bottom: 2px; }
+    .edu-period { font-size: .82rem; color: var(--text-muted); }
+    .edu-note { font-size: .85rem; color: #374151; margin-top: 4px; }
+
+    /* ─── TAGS ─── */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: .82rem;
+      font-weight: 500;
+    }
+    .tag.green { background: #ECFDF5; color: #065F46; }
+    .tag.purple { background: #F5F3FF; color: #4C1D95; }
+    .tag.orange { background: #FFF7ED; color: #92400E; }
+
+    /* ─── SKILLS GRID ─── */
+    .skill-row { margin-bottom: 14px; }
+    .skill-row:last-child { margin-bottom: 0; }
+    .skill-label {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+    }
+
+    /* ─── AWARD LIST ─── */
+    .award-list { list-style: none; padding: 0; }
+    .award-list li {
+      font-size: .88rem;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      color: #374151;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      word-break: break-all;
+      overflow-wrap: break-word;
+    }
+    .award-list li > span.award-text {
+      flex: 1;
+      min-width: 0;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-height: 1.65;
+    }
+    .award-list li:last-child { border-bottom: none; }
+    .award-list li::before { content: "🏆"; font-size: .85rem; flex-shrink: 0; margin-top: 2px; }
+    .award-list a {
+      color: var(--primary-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+    .award-list a:hover {
+      color: var(--primary);
+      background: var(--tag-bg);
+      border-radius: 3px;
+      padding: 0 3px;
+    }
+
+    /* ─── PUB LIST ─── */
+    .pub-list { list-style: none; padding: 0; }
+    .pub-list li {
+      font-size: .87rem;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      color: #374151;
+      line-height: 1.6;
+    }
+    .pub-list li:last-child { border-bottom: none; }
+    .pub-list .pub-tag {
+      display: inline-block;
+      background: #DBEAFE;
+      color: #1D4ED8;
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-size: .72rem;
+      font-weight: 700;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .pub-group-title {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--tag-bg);
+    }
+
+    /* ─── SIDE ITEMS ─── */
+    .side-item { margin-bottom: 10px; font-size: .88rem; color: #374151; }
+    .side-item strong { color: var(--text); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 28px;
+      font-size: .8rem;
+      color: var(--text-muted);
+      background: var(--card);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── PHOTO GALLERY ─── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .photo-grid img {
+      width: 100%;
+      border-radius: 6px;
+      aspect-ratio: 1;
+      object-fit: cover;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .photo-grid img:hover { opacity: .85; }
+
+    /* ─── LIGHTBOX ─── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,.88);
+      justify-content: center;
+      align-items: center;
+    }
+    .lightbox.show { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.5);
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      opacity: .7;
+      transition: opacity .2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ─── HIGHLIGHT NUMBER ─── */
+    .num { color: var(--primary); font-weight: 700; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-logos">
+    <img class="logo-scu" src="scu.jpg" alt="四川大学" />
+    <img class="logo-zju" src="zju.png" alt="浙江大学" />
+    <img class="logo-itu" src="ITU official logo_blue_RGB-300px.jpg" alt="ITU" />
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <img class="hero-avatar" src="avatar.jpeg" alt="王瑜婷照片" />
+    <div class="hero-info">
+      <h1>王瑜婷</h1>
+      <ul class="hero-taglines">
+        <li>精通中英法三语，善于在多语言、多元文化环境中有效沟通</li>
+        <li>擅长行业研究与政策分析，具备商业思维和海外市场洞察力</li>
+        <li>具备高效协调资源、完成复杂项目的成熟经验</li>
+      </ul>
+      <div class="hero-contacts">
+        <span><span class="icon">📞</span>13656811697</span>
+        <span><span class="icon">✉️</span><a href="mailto:wangyulea@outlook.com">wangyulea@outlook.com</a></span>
+        <span><span class="icon">💬</span>微信：wangyulea59</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STICKY NAV ══ -->
+<nav>
+  <ul>
+    <li><a href="#education">教育背景</a></li>
+    <li><a href="#experience">工作经历</a></li>
+    <li><a href="#skills">技能</a></li>
+    <li><a href="#research">科研发表</a></li>
+    <li><a href="#awards">荣誉奖项</a></li>
+    <li><a href="#others">其他</a></li>
+  </ul>
+</nav>
+
+<!-- ══ MAIN CONTENT ══ -->
+<div class="container">
+
+  <!-- ── LEFT COLUMN ── -->
+  <main>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="card">
+        <h2>教育背景</h2>
+
+        <div class="edu-item">
+          <div class="edu-school">浙江大学</div>
+          <div class="edu-degree">教育学硕士（比较教育学）</div>
+          <div class="edu-period">2021.9 — 2024.6</div>
+          <div class="edu-note">掌握定性、定量方法，擅长政策分析与实证研究</div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="edu-item">
+          <div class="edu-school">四川大学</div>
+          <div class="edu-degree">文学学士（法语）</div>
+          <div class="edu-period">2017.9 — 2021.6</div>
+          <div class="edu-note">专业排名 <span class="num">1/23</span>，GPA <span class="num">3.95/4</span>，跨专业保研</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="card">
+        <h2>工作经历</h2>
+
+        <!-- ITU -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="role">项目助理专员 <span class="exp-badge">合同结束获全优评级</span></span>
+            <span class="period">2024/10 — 2025/9</span>
+          </div>
+          <div class="exp-org">🌐 联合国专门机构 国际电信联盟（International Telecommunication Union, ITU）· 瑞士日内瓦总部 · 儿童网络安全保护项目</div>
+          <div class="exp-body">
+            <ul>
+              <li><strong>行业研究与文书产出：</strong>依托儿童保护国际公约与行业准则，独立完成项目全品类文书撰写，累计起草 <span class="num">40余份</span>正式文件，含项目方案、项目汇报、大会报告、政策简报、活动策划及对外宣传稿等；拟定 <span class="num">2份</span>支付合约，确保项目采购合规交付；独立制作 <span class="num">6套</span>项目汇报材料，可视化 <span class="num">90%</span> 关键数据和进展，以高质量产出推动项目进程与伙伴关系落地，直接支撑资助方评审工作，助力项目顺利获批续期资金。</li>
+              <li><strong>知识管理与培训赋能：</strong>使用协同办公平台 Teams / SharePoint / Google Drive 完成项目资料标准化管理，优化调度共享；独立运维项目线上展示端口（网站、社媒），提升项目可见度与影响力；使用专业课程开发软件 Articulate 360/Rise 制作培训课程中文版，有效扩大培训覆盖面；独立开发 <span class="num">8套</span>互动式培训课件，覆盖 <span class="num">800+</span> 多圈层培训对象，有效赋能欧、亚、非、拉多国儿童网络安全能力建设。</li>
+              <li><strong>国际会议与活动统筹：</strong>统筹举办 <span class="num">3次</span>全球代表大会、<span class="num">3场</span>高层次圆桌论坛，负责嘉宾邀约、议程拟定、外事对接、现场执行、成果汇总等全流程，累计服务全球行业代表 <span class="num">500余人</span>，对接政府、国际组织、高校、头部科技企业等各界精英 <span class="num">30余位</span>；策划 <span class="num">1场</span>线下路演，依托顶级国际峰会完成项目品牌对外发声，有效提升项目全球影响力。</li>
+              <li><strong>资源对接与项目管理：</strong>拓展和维护全球合作网络，推进商务对接，搭建多方跨界合作资源链路；运用混合式项目管理方法，借助项目管理工具 Trello 完成任务拆解与节点精细化管控，常态化跟进项目进度、绩效指标、预算管控与舆情数据；统筹人才招聘、服务采购、宣传物料优化及数据汇总复盘等支撑工作，筑牢项目运营根基，保障各项工作高效有序落地。</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Geneva Rental -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="role">个人创业实践 — 房屋租赁中介服务</span>
+            <span class="period">2025/4 — 2025/9</span>
+          </div>
+          <div class="exp-org">📍 瑞士日内瓦</div>
+          <div class="exp-body">
+            <ul>
+              <li>从0到1建立日内瓦本地房屋租赁中介服务，完成从市场调研与分析、房源开发与验证、新媒体营销推广、服务流程设计与优化，到客户咨询、带看洽谈、合同签署及后期客户关系维护的全流程业务闭环。</li>
+              <li>作为副业运营的 <span class="num">5个月</span>内实现约 <span class="num">100,000元人民币</span> 净利润。</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- ZJU Admin -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="role">行政助管</span>
+            <span class="period">2023/9 — 2024/1</span>
+          </div>
+          <div class="exp-org">🎓 浙江大学 · 研究生培养处公派出国办公室（杭州）</div>
+          <div class="exp-body">
+            <ul>
+              <li><strong>文档与信息管理：</strong>制作和归档文件，确保内容规范且可追溯；优化文档分类体系，提升调阅效率 <span class="num">30%</span>；标准化数据录入模板，确保 <span class="num">2000+</span> 人员申请信息准确无误。</li>
+              <li><strong>数据分析与可视化：</strong>使用 Excel 分析留学申请数据，可视化呈现申请趋势、热点和录取规律；为改进申报决策和方法提出建议，被采纳率达 <span class="num">80%</span>。</li>
+              <li><strong>师生问询服务：</strong>处理电话和邮件问询，维护并改进常见问题清单，答疑效率提升 <span class="num">50%</span>。</li>
+              <li><strong>活动组织与协调：</strong>协助组织留基委项目宣讲会、公派留学分享会等活动，均覆盖 <span class="num">600+</span> 师生，协助场地布置、设备调试、人员签到、嘉宾接待和现场维护等全流程会务。</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- SEAMEO -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="role">资源与能力建设项目 实习生</span>
+            <span class="period">2023/7 — 2023/8</span>
+          </div>
+          <div class="exp-org">🌏 东南亚教育部长组织（SEAMEO）· 泰国曼谷</div>
+          <div class="exp-body">
+            <ul>
+              <li><strong>海外社媒运营：</strong>汇编项目资料，制作用于项目推广的"事实清单"，一周内获 <span class="num">5000+</span> 点击量。</li>
+              <li><strong>STEM项目化学习设计调研：</strong>独立撰写报告，获评"浙江大学社会实践优秀调研报告"。</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- French Consulate -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="role">校园宣传大使</span>
+            <span class="period">2019/10</span>
+          </div>
+          <div class="exp-org">🇫🇷 法国驻成都总领事馆 · 文化教育合作处（成都）</div>
+          <div class="exp-body">
+            <ul>
+              <li><strong>活动营销：</strong>宣传法国高校教育展，成功引流 <span class="num">100+</span> 川大学生参会，协调接待相关工作。</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- SCU TuanZhiShu -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="role">团支书</span>
+            <span class="period">2017/9 — 2021/6</span>
+          </div>
+          <div class="exp-org">🎓 四川大学 · 外国语学院法语班（成都）</div>
+          <div class="exp-body">
+            <ul>
+              <li><strong>班级行政管理：</strong>日常文件收发、人员信息登记和维护、班级活动记录和报告。</li>
+              <li><strong>班团组织建设：</strong>组织 <span class="num">30余场</span> 团支部活动，举办 <span class="num">4次</span> 系师生联谊会；申办 <span class="num">1项</span> 校级重点团建基金项目；带领班级获四川大学五四红旗团支部（<span class="num">1/11</span>）、优秀班级（<span class="num">1/11</span>）等荣誉称号。</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="card">
+        <h2>语言 &amp; 技能</h2>
+
+        <div class="skill-row">
+          <div class="skill-label">法语</div>
+          <div class="tags">
+            <span class="tag">专业八级优秀</span>
+            <span class="tag">专业四级优秀</span>
+            <span class="tag green">翻译三级笔译</span>
+            <span class="tag">工作语言</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="skill-row">
+          <div class="skill-label">英语</div>
+          <div class="tags">
+            <span class="tag">雅思7分</span>
+            <span class="tag">六级609</span>
+            <span class="tag">工作语言</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="skill-row">
+          <div class="skill-label">数字化办公</div>
+          <div class="tags">
+            <span class="tag green">计算机二级</span>
+            <span class="tag">Word</span>
+            <span class="tag">Teams</span>
+            <span class="tag">Outlook</span>
+            <span class="tag">Trello</span>
+            <span class="tag">钉钉</span>
+            <span class="tag">飞书</span>
+            <span class="tag">企微</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="skill-row">
+          <div class="skill-label">数据分析 &amp; 可视化</div>
+          <div class="tags">
+            <span class="tag">Excel</span>
+            <span class="tag">PowerBI</span>
+            <span class="tag">语雀</span>
+            <span class="tag purple">AI辅助分析</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="skill-row">
+          <div class="skill-label">视觉设计 &amp; 网页开发</div>
+          <div class="tags">
+            <span class="tag">PowerPoint</span>
+            <span class="tag">Canva</span>
+            <span class="tag purple">AI辅助设计</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="skill-row">
+          <div class="skill-label">知识管理 &amp; 课程开发</div>
+          <div class="tags">
+            <span class="tag">SharePoint</span>
+            <span class="tag green">Articulate360</span>
+            <span class="tag green">Rise/Storyline</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="skill-row">
+          <div class="skill-label">其他</div>
+          <div class="tags">
+            <span class="tag">C1驾驶证</span>
+            <span class="tag">古筝专业九级</span>
+            <span class="tag">羽毛球</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research">
+      <div class="card">
+        <h2>科研发表</h2>
+        <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:16px;">
+          研究方向：国际组织与全球教育治理 · 人才发展 · 国际教育政策 · 全纳教育 · 法国教育
+        </p>
+
+        <!-- CSSCI -->
+        <div class="pub-group-title">📄 学科一级 / CSSCI 期刊论文</div>
+        <ul class="pub-list">
+          <li>
+            <span class="pub-tag">CSSCI</span>
+            阚阅, 王瑜婷. 以国际组织捍卫法国利益——法国国际组织人才发展支持体系研究[J]. <em>清华大学教育研究</em>, 2023, 44(06): 31-43.
+          </li>
+        </ul>
+
+        <!-- 其他期刊 -->
+        <div class="pub-group-title" style="margin-top:16px;">📄 其他期刊论文（共4篇）</div>
+        <ul class="pub-list">
+          <li>
+            <span class="pub-tag">期刊</span>
+            王瑜婷. 韩国：系统培养生态升级人才[J]. <em>上海教育</em>, 2024(11): 35-37.
+          </li>
+          <li>
+            <span class="pub-tag">期刊</span>
+            王瑜婷, 阚阅. 未来高等教育教学变革路在何方？[J]. <em>上海教育</em>, 2023, 1234(17): 54-57.
+          </li>
+          <li>
+            <span class="pub-tag">期刊</span>
+            王瑜婷, 阚阅. 面向2030和2050：重塑高等教育的路线图[J]. <em>上海教育</em>, 2022, 1201(20): 7-10.
+          </li>
+          <li>
+            <span class="pub-tag">期刊</span>
+            王瑜婷, 阚阅. 微证书的通用定义和发展态势——来自UNESCO的研究[J]. <em>上海教育</em>, 2022, 1183(02): 14-16.
+          </li>
+        </ul>
+
+        <!-- 学位论文 -->
+        <div class="pub-group-title" style="margin-top:16px;">🎓 学位论文</div>
+        <ul class="pub-list">
+          <li>
+            <span class="pub-tag">硕士论文</span>
+            《法国马克龙政府全纳教育改革研究》，盲审获"<strong>优秀</strong>"评语
+          </li>
+          <li>
+            <span class="pub-tag">学士论文</span>
+            《郭有守法文回忆录〈珠江夜月〉中的儒家文化研究》，答辩等级优秀，获评"<strong>四川大学优秀毕业论文</strong>"
+          </li>
+        </ul>
+
+        <!-- 其他课题 -->
+        <div class="pub-group-title" style="margin-top:16px;">🔬 其他课题研究项目</div>
+        <ul class="pub-list">
+          <li>
+            <span class="pub-tag">译著</span>
+            译著《世界高等教育报告7》第九章、专章及特稿（英译中超10万字）<span style="color:var(--text-muted);font-size:.82rem;margin-left:6px;">2022.10 — 2023.4</span>
+          </li>
+          <li>
+            <span class="pub-tag">省级课题</span>
+            四川省社科规划年度项目《发现与重拾：近代西南民间艺术考察之研究》（主研第三位，负责翻译英法文献，中文译本超13万字）<span style="color:var(--text-muted);font-size:.82rem;margin-left:6px;">2019.11 — 2020.6</span>
+          </li>
+          <li>
+            <span class="pub-tag">校级项目</span>
+            四川大学大学生创新训练项目《成都市中学法语教学改进对策探究》（项目负责人，结题<strong>优秀</strong>，调研报告发表于《四川教育》期刊）<span style="color:var(--text-muted);font-size:.82rem;margin-left:6px;">2018.12 — 2019.6</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── RIGHT SIDEBAR ── -->
+  <aside>
+
+    <!-- AWARDS -->
+    <section id="awards">
+      <div class="card">
+        <h2>荣誉奖项</h2>
+        <ul class="award-list">
+          <li><span class="award-text">作为毕业生代表，获"浙江大学"官方公众号<a href="https://mp.weixin.qq.com/s/M3AeVmuHyrT85EsbQHXiPA?from=singlemessage&isappinstalled=0&scene=1&clicktime=1761105152&enterid=1761105152" target="_blank">报道</a>、"浙大研究生"公众号专题<a href="https://mp.weixin.qq.com/s/qeJf1hi2j6lxwN9zQz3nvQ" target="_blank">报道</a>、浙大Facebook官方账号专题<a href="https://www.facebook.com/100064547385348/posts/1165143862313849/?mibextid=wwXIfr&rdid=IbOhJ98ztuanI63r" target="_blank">报道</a>，并获选浙大毕业生"公毅"奖学金</span></li>
+          <li><span class="award-text">浙江大学"优秀毕业研究生""优秀研究生""五好研究生"</span></li>
+          <li><span class="award-text">浙江大学研究生一等学业奖学金（30%，2次）</span></li>
+          <li><span class="award-text">四川大学综合一等奖学金（2%，3次）、长江电力奖学金、自力-志东奖学金</span></li>
+          <li><span class="award-text">四川省大学生综合素质A级证书</span></li>
+          <li><span class="award-text">四川大学"优秀毕业生干部""优秀学生""优秀共青团员""优秀志愿者"</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- OTHERS -->
+    <section id="others">
+      <div class="card">
+        <h2>国际交流</h2>
+        <div class="side-item">🇹🇭 2023/7 浙大教育学院泰国研学营（曼谷国际组织 & 高校）</div>
+        <div class="side-item">🌍 2022/8 浙大可持续发展全球暑期学校（包容性发展模块）</div>
+        <div class="side-item">🏛️ 2019/5 四川大学模拟联合国会议 学生代表</div>
+      </div>
+
+      <div class="card">
+        <h2>志愿服务</h2>
+        <div class="side-item">社区老年人益智增能—脑健康公益医疗服务志愿者（2023/6—2023/8）</div>
+        <div class="side-item">中国扶贫基金会"善行100"爱心募捐 一星级志愿者（2017/12）</div>
+        <div class="side-item">成都血液中心川大江安献血点献血3次</div>
+        <div class="side-item">校园志愿服务累计时长 <span class="num">219小时</span>（2017—2021）</div>
+      </div>
+
+      <div class="card">
+        <h2>羽毛球赛绩</h2>
+        <div class="side-item">🥈 2023.12 第五届中国高校浙江校友羽毛球赛 团体亚军</div>
+        <div class="side-item">🥉 2023.5 浙大研究生"三好杯"羽毛球比赛 团体季军</div>
+        <div class="side-item">🥉 2022.11 YONEX"王者之志"业余羽毛球巡回赛杭州站 公开组双打季军</div>
+      </div>
+
+      <div class="card">
+        <h2>个人形象</h2>
+        <div class="photo-grid">
+          <img src="bg1.jpg" alt="" ondblclick="openLightbox(this)" />
+          <img src="bg2.jpg" alt="" ondblclick="openLightbox(this)" />
+          <img src="bg3.jpg" alt="" ondblclick="openLightbox(this)" />
+          <img src="bg4.jpg" alt="" ondblclick="openLightbox(this)" />
+        </div>
+      </div>
+    </section>
+
+  </aside>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  © 2026 王瑜婷 · Personal Resume Site &nbsp;·&nbsp; wangyulea@outlook.com
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" ondblclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+  <img src="" alt="" id="lightbox-img" />
+</div>
+
+<script>
+function openLightbox(el) {
+  document.getElementById('lightbox-img').src = el.src;
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+
+</body>
+</html>
